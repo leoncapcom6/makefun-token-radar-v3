@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — every protocol accounted for</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-top">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Pre-token protocols ranked by expected launch value — a fitted size curve for value, a peer model for odds, a costed farm verdict per row. Press <kbd>Ctrl K</kbd> to jump anywhere.</p>
+    </div>
+    <div class="mm" id="mastMeta"></div>
+  </div>
+  <div class="integrity" id="integrity"></div>
+  <div class="ms" id="modelStrip"></div>
+</header>
+
+<nav class="controls" aria-label="Board controls">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-lane="ranked" role="tab">Ranked board</button>
+    <button class="tab" data-lane="watchlist" role="tab">Watchlist</button>
+    <button class="tab" data-lane="trading" role="tab">Already trading</button>
+    <button class="tab" data-lane="products" role="tab">Set aside: products</button>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search — or Ctrl K" aria-label="Search">
+    <select id="catFilter" aria-label="Category filter"><option value="">All categories</option></select>
+    <select id="chainFilter" aria-label="Chain filter"><option value="">All chains</option></select>
+    <label class="check"><input type="checkbox" id="wlOnly"> Watchlist only</label>
+    <button id="compactBtn" type="button" aria-pressed="false">Compact</button>
+    <button id="cmpOpen" type="button">Compare (0)</button>
+  </div>
+</nav>
+
+<section class="signals" id="signals" aria-label="Top signals"></section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-sort="rank" class="sortable">#</th>
+        <th data-sort="name" class="sortable">Protocol</th>
+        <th data-sort="tvl" class="sortable num">TVL</th>
+        <th data-sort="g7" class="sortable num">7d %</th>
+        <th data-sort="age" class="sortable num">Age</th>
+        <th data-sort="implied" class="sortable num">Implied value</th>
+        <th class="num">Value range</th>
+        <th data-sort="odds" class="sortable num">Peer odds</th>
+        <th data-sort="expected" class="sortable num">Expected</th>
+        <th data-sort="perhour" class="sortable num">Farm $/hr</th>
+        <th>Verdict — the decision</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="registerList" class="register" hidden></div>
+  <p class="rc" id="rowCount"></p>
+</main>
+
+<section class="panel" id="farmSpot" aria-label="Open farm plan"></section>
+
+<aside id="drawer" class="drawer" hidden aria-label="Protocol detail">
+  <button id="drawerClose" class="dx" type="button" aria-label="Close detail">×</button>
+  <div id="drawerBody"></div>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+
+<div id="palette" class="palette" hidden role="dialog" aria-label="Command palette">
+  <input id="palInput" type="text" placeholder="Jump to a protocol, lane or action…" aria-label="Command palette">
+  <div id="palList" class="pl"></div>
+  <p class="ph">↑↓ to move · Enter to open · Esc to close</p>
+</div>
+
+<div id="cmpDialog" class="dialog" hidden role="dialog" aria-label="Compare protocols">
+  <div class="dialog-head">
+    <h2>Compare protocols</h2>
+    <button id="cmpClose" class="dx" type="button" aria-label="Close compare">×</button>
+  </div>
+  <div id="cmpBody" class="compare-list"></div>
+</div>
+
+<section class="panel" id="sandbox" aria-label="What-if model sandbox">
+  <h2>What-if sandbox — re-derive the board</h2>
+  <p class="pn">The board is a function, not a list. Move a weight and expected values recompute from this page's figures; Refit re-fits the size curve in your browser from the shipped comparables.</p>
+  <div class="sliders">
+    <label>Peer-odds weight <span id="wOddsVal"></span><input type="range" id="wOdds" min="0" max="100" value="100"></label>
+    <label>Curve scale <span id="wCurveVal"></span><input type="range" id="wCurve" min="50" max="200" value="100"></label>
+    <button id="refitBtn" type="button">Refit size curve in browser</button>
+    <button id="resetBtn" type="button">Reset to fitted model</button>
+  </div>
+  <p class="refit-out" id="refitOut"></p>
+</section>
+
+<section class="panel" id="modelPanel" aria-label="How the model works">
+  <h2>How this radar works — and how it was tested</h2>
+  <div id="modelBody"></div>
+</section>
+
+<footer>
+  <p>Implied value is this radar's own claim from the snapshot's figures — not a prediction that a token will be issued. Data: sealed DefiLlama snapshot; no network.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
